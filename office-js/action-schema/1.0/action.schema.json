@@ -34,6 +34,8 @@
         }
     },
     "required": [
+        "$schema",
+        "version",
         "id",
         "description"
     ],
