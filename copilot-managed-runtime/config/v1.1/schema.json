@@ -7,8 +7,7 @@
       "type": "string"
     },
     "version": {
-      "type": "string",
-      "const": "1.1"
+      "type": "string"
     },
     "projectLocalAppId": {
       "type": "string",
@@ -222,7 +221,6 @@
     }
   },
   "required": [
-    "version",
     "projectLocalAppId"
   ],
   "additionalProperties": false

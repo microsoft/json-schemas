@@ -7,8 +7,7 @@
       "type": "string"
     },
     "version": {
-      "type": "string",
-      "const": "1.1"
+      "type": "string"
     },
     "displayName": {
       "type": "string",
@@ -78,7 +77,6 @@
     }
   },
   "required": [
-    "version",
     "displayName"
   ],
   "additionalProperties": false
