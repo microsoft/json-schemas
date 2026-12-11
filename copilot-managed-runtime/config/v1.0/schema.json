@@ -7,8 +7,7 @@
       "type": "string"
     },
     "version": {
-      "type": "string",
-      "const": "1.0"
+      "type": "string"
     },
     "appId": {
       "anyOf": [

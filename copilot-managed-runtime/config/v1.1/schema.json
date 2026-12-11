@@ -1,0 +1,225 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Copilot Managed Runtime app definition (ms.app.config.json).",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "projectLocalAppId": {
+      "type": "string",
+      "pattern": "^\\s*[A-Za-z0-9_-]{1,32}\\s*$"
+    },
+    "displayName": {
+      "type": "string"
+    },
+    "description": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "buildType": {
+      "type": "string",
+      "enum": [
+        "build",
+        "none"
+      ]
+    },
+    "buildPath": {
+      "type": "string"
+    },
+    "buildCommand": {
+      "type": "string"
+    },
+    "buildEntryPoint": {
+      "type": "string"
+    },
+    "state": {
+      "description": "App state schema configuration. schemaPath is optional and used by ms project state commands.",
+      "type": "object",
+      "properties": {
+        "schemaPath": {
+          "type": "string"
+        },
+        "enabled": {
+          "type": "boolean"
+        }
+      }
+    },
+    "iconPath": {
+      "type": "string"
+    },
+    "localAppUrl": {
+      "type": "string"
+    },
+    "connectionReferences": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "dataSources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "authenticationType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sharedConnectionId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dataSets": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "dataSources": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {
+                    "type": "object",
+                    "properties": {
+                      "tableName": {
+                        "type": "string"
+                      },
+                      "tableNameOverride": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "environmentVariableName": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "allowedActions": {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        }
+                      }
+                    }
+                  }
+                },
+                "datasetOverride": {
+                  "type": "object",
+                  "properties": {
+                    "environmentVariableName": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "environmentVariableName"
+                  ]
+                },
+                "siteId": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "dataSources"
+              ]
+            }
+          },
+          "xrmConnectionReferenceLogicalName": {
+            "type": "string"
+          },
+          "dataSourcesShareLinks": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "linkKind": {
+                  "type": "number"
+                },
+                "shareId": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "linkKind",
+                "shareId",
+                "url"
+              ]
+            }
+          },
+          "isOnPremiseConnection": {
+            "type": "boolean"
+          },
+          "gatewayObjectIdHint": {
+            "type": "string"
+          },
+          "allowedActions": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "displayName"
+        ]
+      }
+    },
+    "appSettings": {
+      "type": "object",
+      "properties": {
+        "showHeader": {
+          "type": "boolean"
+        }
+      }
+    },
+    "functions": {
+      "type": "object",
+      "properties": {
+        "baseDirectory": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "baseDirectory"
+      ]
+    }
+  },
+  "required": [
+    "projectLocalAppId"
+  ],
+  "additionalProperties": false
+}
