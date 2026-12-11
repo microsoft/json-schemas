@@ -11,9 +11,7 @@
     },
     "projectLocalAppId": {
       "type": "string",
-      "minLength": 1,
-      "maxLength": 32,
-      "pattern": "^[A-Za-z0-9_-]+$"
+      "pattern": "^\\s*[A-Za-z0-9_-]{1,32}\\s*$"
     },
     "displayName": {
       "type": "string"
