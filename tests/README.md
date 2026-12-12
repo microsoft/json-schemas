@@ -4,33 +4,40 @@ This directory contains automated tests to validate the JSON schemas in this rep
 
 ## Prerequisites
 
-- Python 3.7 or higher
-- pytest
+- Python 3.10 or higher
+- `pytest` and `jsonschema`
 
-Install pytest if you haven't already:
+Install the test dependencies from the repository root:
 
 ```powershell
-pip install pytest
+pip install -r tests/requirements.txt
 ```
 
 ## Running Tests
 
-### Run all tests
+### Run all test suites
+
+```powershell
+pytest tests/
+```
+
+### Run a specific domain suite
 
 ```powershell
 pytest tests/validate-fabric-schemas_test.py
+pytest tests/validate-teams-schemas_test.py
 ```
 
 ### Run with verbose output
 
 ```powershell
-pytest tests/validate-fabric-schemas_test.py -v
+pytest tests/ -v
 ```
 
 ### Run with detailed failure information
 
 ```powershell
-pytest tests/validate-fabric-schemas_test.py -vv
+pytest tests/ -vv
 ```
 
 ## Contributing New Tests
@@ -38,14 +45,16 @@ pytest tests/validate-fabric-schemas_test.py -vv
 When adding new schema validation tests:
 
 1. Follow the existing pattern using `@pytest.mark.parametrize` to run tests against all JSON files
-2. Use the `find_json_files()` helper to discover schema files
-3. Provide clear error messages that include the file path and specific issue
-4. Update this README with documentation for your new test
+2. Discover schema files deterministically and keep tests runnable offline
+3. Include both positive and negative payload test cases for widely used schemas
+4. Provide clear error messages that include the file path and specific issue
+5. Update this README and `.github/workflows/` when adding a new domain suite
 
 ### Current Test Scope
 
-The tests currently validate schemas in the `fabric` directory. To change the scope, modify the `SCHEMA_DIR` constant in `validate-fabric-schemas_test.py`.
+- `tests/validate-fabric-schemas_test.py`: Validates JSON schemas and `definitionStructure` instance documents in the `fabric/` directory.
+- `tests/validate-teams-schemas_test.py`: Validates all schemas under `teams/` plus positive and negative payload fixtures against `teams/v1.31/MicrosoftTeams.schema.json`.
 
 ## CI/CD Integration
 
-These tests are designed to run in automated pipelines to ensure schema quality before changes are merged.
+These tests run via GitHub Actions workflows (`.github/workflows/validate-fabric-schemas.yml` and `.github/workflows/validate-teams-schemas.yml`) on pull requests before changes are merged.
