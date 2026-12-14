@@ -1,5 +1,5 @@
 {
-    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$schema": "http://json-schema.org/draft/2020-12/schema#",
     "title": "JSON Schema for an Office Add-in Action File",
     "description": "A file describing the data format for a single Office.js action referenced by an Office Add-in's actionFile property.",
     "type": "object",
@@ -8,6 +8,11 @@
             "title": "ActionSchema",
             "description": "The URI/URL of this schema, which should always be https://developer.microsoft.com/json-schemas/office-js/action-schema/1.0/action.schema.json in a production app",
             "type": "string"
+        },
+        "version": {
+            "description": "Version of the Office actions schema.",
+            "type": "string",
+            "const": "1.0"
         },
         "id": {
             "title": "Action ID",
@@ -29,6 +34,8 @@
         }
     },
     "required": [
+        "$schema",
+        "version",
         "id",
         "description"
     ],
