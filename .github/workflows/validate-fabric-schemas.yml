@@ -4,6 +4,16 @@ on:
   pull_request:
     paths:
       - 'fabric/**/*.json'
+      - 'tests/validate-fabric-schemas_test.py'
+      - 'tests/requirements.txt'
+  push:
+    branches:
+      - main
+    paths:
+      - 'fabric/**/*.json'
+      - 'tests/validate-fabric-schemas_test.py'
+      - 'tests/requirements.txt'
+  workflow_dispatch:
 
 jobs:
   test:
@@ -20,7 +30,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install pytest jsonschema
+          pip install -r tests/requirements.txt
 
       - name: Run tests
         run: |
