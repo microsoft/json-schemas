@@ -1,0 +1,77 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Copilot Managed Runtime project definition (ms.project.config.json).",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "displayName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "description": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "components": {
+      "description": "Paths to app config files, relative to the project config directory.",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^(?![\\\\/]|[A-Za-z]:)"
+      }
+    },
+    "externalBinding": {
+      "type": "object",
+      "properties": {
+        "repoType": {
+          "type": "string",
+          "enum": [
+            "github",
+            "none"
+          ]
+        },
+        "environmentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "projectId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cloud": {
+          "default": "public",
+          "type": "string",
+          "enum": [
+            "test",
+            "preprod",
+            "public",
+            "usgov",
+            "usgovhigh",
+            "usgovdod",
+            "china"
+          ]
+        }
+      },
+      "required": [
+        "environmentId",
+        "projectId"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "displayName"
+  ],
+  "additionalProperties": false
+}
