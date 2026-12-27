@@ -1,0 +1,255 @@
+{
+  "$id": "https://developer.microsoft.com/json-schemas/fabric/item/appBackend/definition/serviceSettings/1.0.0/schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AppBackend runtime service settings",
+  "description": "Runtime rayfin.yml settings. Feature availability and cross-part requirements are checked on import.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["services"],
+  "properties": {
+    "services": {
+      "type": "object",
+      "description": "Runtime services; auth, data and storage blocks are required.",
+      "additionalProperties": false,
+      "required": ["auth", "data", "storage"],
+      "properties": {
+        "auth": { "$ref": "#/definitions/auth" },
+        "data": { "$ref": "#/definitions/data" },
+        "storage": { "$ref": "#/definitions/service" },
+        "staticHosting": { "$ref": "#/definitions/staticHosting" },
+        "functions": { "$ref": "#/definitions/functions" },
+        "ai": { "anyOf": [{ "$ref": "#/definitions/service" }, { "type": "null" }], "description": "AI service enablement." },
+        "telemetry": { "anyOf": [{ "$ref": "#/definitions/service" }, { "type": "null" }] }
+      }
+    },
+    "connectors": {
+      "type": ["object", "null"],
+      "description": "Connectors keyed by application-defined name.",
+      "additionalProperties": { "$ref": "#/definitions/connector" }
+    },
+    "secrets": {
+      "type": ["array", "null"],
+      "description": "Secret declarations; configure values separately on the target.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name"],
+        "properties": {
+          "name": { "allOf": [{ "$ref": "#/definitions/yamlString" }], "minLength": 1, "description": "Secret key name; naming rules are checked on import." },
+          "description": { "allOf": [{ "$ref": "#/definitions/yamlString" }], "description": "Secret description, not its value." }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "yamlString": {
+      "type": ["string", "number", "boolean", "null"],
+      "description": "String value; current YAML export may emit an unquoted scalar."
+    },
+    "int32": {
+      "type": "integer",
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "service": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": { "type": "boolean", "description": "Whether the service is enabled." }
+      }
+    },
+    "auth": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "fabric"],
+      "properties": {
+        "enabled": { "type": "boolean", "description": "Whether the authentication service is enabled." },
+        "expiryInMinutes": { "allOf": [{ "$ref": "#/definitions/int32" }], "description": "Access-token minutes; clamped to 15-43200." },
+        "customClaims": { "type": ["object", "null"], "additionalProperties": { "$ref": "#/definitions/yamlString" }, "description": "Static custom claims." },
+        "scopes": { "type": ["array", "null"], "items": { "$ref": "#/definitions/yamlString" }, "description": "OAuth scopes." },
+        "allowedRedirectUris": { "type": ["array", "null"], "items": { "type": "string" }, "description": "Absolute callback URIs or portable rooted paths for static hosting." },
+        "email": { "$ref": "#/definitions/email" },
+        "refreshToken": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "properties": {
+            "lifetimeInDays": { "allOf": [{ "$ref": "#/definitions/int32" }], "description": "Refresh-token days; clamped to 1-365." },
+            "absoluteLifetimeInMinutes": { "allOf": [{ "$ref": "#/definitions/int32" }], "description": "Session lifetime in minutes; -1 disables the limit." }
+          }
+        },
+        "password": { "anyOf": [{ "$ref": "#/definitions/service" }, { "type": "null" }] },
+        "passwordless": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "properties": {
+            "magicLink": {
+              "type": ["object", "null"],
+              "additionalProperties": false,
+              "properties": {
+                "enabled": { "type": "boolean", "description": "Whether magic-link sign-in is enabled." },
+                "expiryMinutes": { "allOf": [{ "$ref": "#/definitions/int32" }], "description": "Magic-link minutes; clamped to 5-60." }
+              }
+            }
+          }
+        },
+        "fabric": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["enabled"],
+          "properties": {
+            "enabled": { "type": "boolean", "description": "Whether Fabric authentication is enabled." },
+            "externalEntraExchange": { "type": "boolean", "description": "Allow delegated Entra token exchange outside Fabric." }
+          }
+        },
+        "dynamicClaims": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean", "description": "Whether dynamic claim issuance is enabled." },
+            "contract": {
+              "type": ["object", "null"],
+              "additionalProperties": false,
+              "properties": {
+                "claims": {
+                  "type": "object",
+                  "description": "Custom claim names and scalar types.",
+                  "additionalProperties": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["type"],
+                    "properties": {
+                      "type": { "type": "string", "enum": ["string", "number", "boolean"], "description": "Claim value type." }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "email": {
+      "type": ["object", "null"],
+      "description": "Email settings. Current exports can include provider credentials; review before sharing.",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": { "type": "boolean", "description": "Whether email functionality is enabled." },
+        "provider": { "allOf": [{ "$ref": "#/definitions/yamlString" }], "description": "Email provider identifier." },
+        "senderName": { "allOf": [{ "$ref": "#/definitions/yamlString" }], "description": "Sender display name." },
+        "verificationTokenExpirationHours": { "allOf": [{ "$ref": "#/definitions/int32" }], "description": "Verification-token lifetime in hours." },
+        "passwordResetTokenExpirationMinutes": { "allOf": [{ "$ref": "#/definitions/int32" }], "description": "Password-reset token lifetime in minutes." },
+        "smtp": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "properties": {
+            "host": { "allOf": [{ "$ref": "#/definitions/yamlString" }], "description": "SMTP host." },
+            "port": { "allOf": [{ "$ref": "#/definitions/int32" }], "description": "SMTP port." },
+            "senderEmail": { "allOf": [{ "$ref": "#/definitions/yamlString" }], "description": "Sender address." },
+            "username": { "allOf": [{ "$ref": "#/definitions/yamlString" }], "description": "SMTP username." },
+            "password": { "allOf": [{ "$ref": "#/definitions/yamlString" }], "description": "SMTP password; sensitive." },
+            "useSsl": { "type": "boolean", "description": "Whether SSL is enabled." },
+            "useStartTls": { "type": "boolean", "description": "Whether STARTTLS is enabled." },
+            "webPort": { "anyOf": [{ "$ref": "#/definitions/int32" }, { "type": "null" }], "description": "Mail preview port." }
+          }
+        },
+        "azureCommunicationServices": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "properties": {
+            "connectionString": { "allOf": [{ "$ref": "#/definitions/yamlString" }], "description": "ACS connection string; sensitive when populated." },
+            "endpoint": { "allOf": [{ "$ref": "#/definitions/yamlString" }], "description": "ACS endpoint." },
+            "senderAddress": { "allOf": [{ "$ref": "#/definitions/yamlString" }], "description": "Verified sender address." }
+          }
+        }
+      }
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "if": {
+        "required": ["enabled"],
+        "properties": { "enabled": { "const": true } }
+      },
+      "then": {
+        "required": ["dialect"],
+        "properties": { "dialect": { "type": "string", "pattern": "\\S" } }
+      },
+      "properties": {
+        "enabled": { "type": "boolean", "description": "Whether the data service is enabled." },
+        "dialect": { "allOf": [{ "$ref": "#/definitions/yamlString" }], "description": "Database dialect; required when data is enabled." },
+        "allowIntrospection": { "type": "boolean", "description": "Whether GraphQL introspection is enabled." }
+      }
+    },
+    "staticHosting": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "enabled": { "type": "boolean", "description": "When true, import requires frontend/static-app.zip." },
+        "indexDocument": { "allOf": [{ "$ref": "#/definitions/yamlString" }], "description": "Default document for directory requests." },
+        "anonymousAccess": { "type": ["boolean", "null"], "description": "Public access; omission differs from false." },
+        "embedded": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "properties": {
+            "only": { "type": ["boolean", "null"], "description": "Whether the application is restricted to embedded hosting." }
+          }
+        }
+      }
+    },
+    "functions": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "enabled": { "type": "boolean", "description": "Whether functions are enabled." },
+        "auth": { "anyOf": [{ "$ref": "#/definitions/authMode" }, { "type": "null" }], "description": "Omission uses the runtime default." }
+      }
+    },
+    "authMode": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": { "type": "string", "pattern": "^([Dd][Ee][Ll][Ee][Gg][Aa][Tt][Ee][Dd]|[Aa][Pp][Pp][Ll][Ii][Cc][Aa][Tt][Ii][Oo][Nn])$", "description": "delegated or application, case-insensitive; explicit null is invalid." }
+      }
+    },
+    "connector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["connector", "auth"],
+      "properties": {
+        "connector": { "type": "string", "minLength": 1, "description": "Connector catalog identifier." },
+        "version": { "type": ["string", "integer", "null"], "minimum": 1, "maximum": 2147483647, "description": "Adapter version; required for versioned connectors." },
+        "operations": {
+          "type": ["array", "null"],
+          "description": "Selected catalog operations.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1, "description": "Catalog operation name." }
+            }
+          }
+        },
+        "auth": { "allOf": [{ "$ref": "#/definitions/authMode" }], "description": "Omitted type defaults to delegated." },
+        "config": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "properties": {
+            "workspaceId": { "type": ["string", "null"], "description": "Fabric workspace ID; required for Fabric targets." },
+            "itemId": { "type": ["string", "null"], "description": "Fabric item ID; required for Fabric targets." }
+          }
+        },
+        "policy": {
+          "type": ["object", "null"],
+          "description": "Optional caller-claims policy AST for function-bridge connectors. Null or omission means no policy; AST semantics and connector compatibility are validated on import.",
+          "additionalProperties": true
+        },
+        "additionalPayload": {
+          "type": "object",
+          "description": "Connector-specific configuration; omit when unused. Do not include credentials.",
+          "additionalProperties": true
+        }
+      }
+    }
+  }
+}

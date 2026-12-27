@@ -1,0 +1,158 @@
+{
+  "$id": "https://developer.microsoft.com/json-schemas/fabric/item/appBackend/definition/dataConfig/1.0.0/schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AppBackend data configuration",
+  "description": "User-defined entities and database schema; excludes connection settings and platform-managed Users entities.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["entities"],
+  "properties": {
+    "$schema": { "type": ["string", "null"], "description": "Exported DAB schema identifier." },
+    "entities": {
+      "type": "object",
+      "description": "User-defined entities keyed by entity name.",
+      "additionalProperties": { "$ref": "#/definitions/entity" }
+    }
+  },
+  "definitions": {
+    "entity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source": { "type": "string", "description": "Source table name." },
+        "permissions": {
+          "type": ["array", "null"],
+          "description": "Role-based entity permissions.",
+          "items": { "$ref": "#/definitions/permission" }
+        },
+        "x-schema": { "anyOf": [{ "$ref": "#/definitions/databaseSchema" }, { "type": "null" }], "description": "Database structure for schema migration." },
+        "relationships": {
+          "type": ["object", "null"],
+          "description": "Relationships keyed by relationship name.",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "cardinality": { "type": "string", "description": "Relationship cardinality interpreted by DAB." },
+              "target.entity": { "type": "string", "description": "Target entity name." },
+              "source.fields": { "$ref": "#/definitions/stringArray" },
+              "target.fields": { "$ref": "#/definitions/stringArray" }
+            }
+          }
+        },
+        "mappings": { "type": ["object", "null"], "additionalProperties": { "type": "string" }, "description": "Database column names mapped to exposed field names." }
+      }
+    },
+    "stringArray": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Column or field names."
+    },
+    "permission": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "role": { "type": "string", "description": "Application role name." },
+        "actions": {
+          "type": "array",
+          "description": "Action names or objects with field restrictions and policies.",
+          "items": {
+            "oneOf": [
+              { "type": "string" },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["action"],
+                "properties": {
+                  "action": { "type": "string", "description": "DAB action name." },
+                  "fields": {
+                    "type": ["object", "null"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "include": { "type": ["array", "null"], "items": { "type": "string" }, "description": "Included fields." },
+                      "exclude": { "type": ["array", "null"], "items": { "type": "string" }, "description": "Excluded fields." }
+                    }
+                  },
+                  "policy": {
+                    "type": ["object", "null"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "database": { "type": ["string", "null"], "description": "DAB database policy expression." }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "databaseSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fields": {
+          "type": "object",
+          "description": "Database columns keyed by column name.",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "dbType": { "type": "string", "description": "Dialect-specific database type." },
+              "nullable": { "type": "boolean", "description": "Whether the column accepts null." },
+              "collation": { "type": ["string", "null"], "description": "Dialect-specific collation." },
+              "defaultValue": { "description": "Literal default; type depends on the column." },
+              "defaultValueSql": { "type": ["string", "null"], "description": "SQL default expression." },
+              "computedColumnSql": { "type": ["string", "null"], "description": "Computed-column SQL expression." },
+              "computedColumnStored": { "type": "boolean", "description": "Whether a computed value is stored." },
+              "valueGeneratedOnAdd": { "type": "boolean", "description": "Whether the database generates values on insertion." }
+            }
+          }
+        },
+        "constraints": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "primaryKey": { "$ref": "#/definitions/namedColumns" },
+            "foreignKeys": {
+              "type": "array",
+              "description": "Foreign-key constraints.",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "name": { "type": ["string", "null"], "description": "Constraint name." },
+                  "columns": { "$ref": "#/definitions/stringArray" },
+                  "referencedTable": { "type": "string", "description": "Referenced table name." },
+                  "referencedColumns": { "$ref": "#/definitions/stringArray" }
+                }
+              }
+            },
+            "checkConstraints": {
+              "type": "array",
+              "description": "SQL check constraints.",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "name": { "type": "string", "description": "Constraint name." },
+                  "expression": { "type": "string", "description": "SQL check expression." }
+                }
+              }
+            },
+            "uniqueConstraints": { "type": "array", "items": { "$ref": "#/definitions/namedColumns" }, "description": "Unique column sets." }
+          }
+        },
+        "postMigrationSql": { "type": ["array", "null"], "items": { "type": "string" }, "description": "SQL statements run after schema migration. Review before importing." }
+      }
+    },
+    "namedColumns": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": ["string", "null"], "description": "Constraint name." },
+        "columns": { "$ref": "#/definitions/stringArray" }
+      }
+    }
+  }
+}

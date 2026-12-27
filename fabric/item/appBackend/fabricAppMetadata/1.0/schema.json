@@ -1,0 +1,28 @@
+{
+  "$id": "https://developer.microsoft.com/json-schemas/fabric/item/appBackend/fabricAppMetadata/1.0/schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Fabric app tooling metadata",
+  "description": "Tooling package versions in .fabric-app-metadata.json, exported when recorded.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Optional schema identifier."
+    },
+    "packageVersions": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Recorded versions keyed by package name; provenance, not installation instructions.",
+      "additionalProperties": {
+        "type": "string",
+        "description": "Recorded package version."
+      }
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/common/definition-structure/1.0.0/schema.json",
+  "version": "1.0.0",
+  "files": [
+    {
+      "path": ".platform",
+      "type": "json",
+      "description": "Fabric-managed item metadata for Git integration.",
+      "minCount": 0,
+      "maxCount": 1
+    },
+    {
+      "path": "rayfin.yml",
+      "type": "yml",
+      "description": "Runtime settings, connectors and secret declarations. Review exported email credentials before sharing.",
+      "minCount": 1,
+      "maxCount": 1,
+      "schemaRef": [
+        {
+          "uri": "https://developer.microsoft.com/json-schemas/fabric/item/appBackend/definition/serviceSettings/1.0.0/schema.json"
+        }
+      ]
+    },
+    {
+      "path": ".fabric-app-metadata.json",
+      "type": "json",
+      "description": "Tooling package versions; exported when recorded.",
+      "maxSize": 5242880,
+      "minCount": 0,
+      "maxCount": 1,
+      "schemaRef": [
+        {
+          "uri": "https://developer.microsoft.com/json-schemas/fabric/item/appBackend/fabricAppMetadata/1.0/schema.json"
+        }
+      ]
+    },
+    {
+      "path": "data/dab-config.json",
+      "type": "json",
+      "description": "User-defined entities and schema, not rows; exported when data is enabled and entities exist.",
+      "minCount": 0,
+      "maxCount": 1,
+      "schemaRef": [
+        {
+          "uri": "https://developer.microsoft.com/json-schemas/fabric/item/appBackend/definition/dataConfig/1.0.0/schema.json"
+        }
+      ]
+    },
+    {
+      "path": "connectors/*/dab-config.json",
+      "type": "json",
+      "description": "GraphQL connector entities. WhatIf requires a part per declared GraphQL connector; export may omit unconfigured ones.",
+      "minCount": 0,
+      "schemaRef": [
+        {
+          "uri": "https://developer.microsoft.com/json-schemas/fabric/item/appBackend/definition/connectorConfig/1.0.0/schema.json"
+        }
+      ]
+    },
+    {
+      "path": "storage/storage-config.json",
+      "type": "json",
+      "description": "Folder definitions, not objects; applying requires storage and data enabled and does not force-delete nonempty folders.",
+      "minCount": 0,
+      "maxCount": 1,
+      "schemaRef": [
+        {
+          "uri": "https://developer.microsoft.com/json-schemas/fabric/item/appBackend/definition/storageConfig/1.0.0/schema.json"
+        }
+      ]
+    },
+    {
+      "path": "frontend/static-app.zip",
+      "type": "binary",
+      "description": "Built frontend ZIP; required on import when static hosting is enabled. Export may omit undeployed assets.",
+      "minCount": 0,
+      "maxCount": 1
+    },
+    {
+      "path": "functions/functions-app.zip",
+      "type": "binary",
+      "description": "Functions ZIP without local.settings.json; paired with deploymetadata.json and applied when functions are enabled.",
+      "minCount": 0,
+      "maxCount": 1
+    },
+    {
+      "path": "functions/deploymetadata.json",
+      "type": "json",
+      "description": "Function deployment metadata; paired with functions/functions-app.zip.",
+      "minCount": 0,
+      "maxCount": 1,
+      "schemaRef": [
+        {
+          "uri": "https://developer.microsoft.com/json-schemas/fabric/item/appBackend/definition/functionsMetadata/1.0.0/schema.json"
+        }
+      ]
+    }
+  ]
+}
