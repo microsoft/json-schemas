@@ -18,6 +18,7 @@
         "storage": { "$ref": "#/definitions/service" },
         "staticHosting": { "$ref": "#/definitions/staticHosting" },
         "functions": { "$ref": "#/definitions/functions" },
+        "ai": { "anyOf": [{ "$ref": "#/definitions/service" }, { "type": "null" }], "description": "AI service enablement." },
         "telemetry": { "anyOf": [{ "$ref": "#/definitions/service" }, { "type": "null" }] }
       }
     },
@@ -237,6 +238,11 @@
             "workspaceId": { "type": ["string", "null"], "description": "Fabric workspace ID; required for Fabric targets." },
             "itemId": { "type": ["string", "null"], "description": "Fabric item ID; required for Fabric targets." }
           }
+        },
+        "policy": {
+          "type": ["object", "null"],
+          "description": "Optional caller-claims policy AST for function-bridge connectors. Null or omission means no policy; AST semantics and connector compatibility are validated on import.",
+          "additionalProperties": true
         },
         "additionalPayload": {
           "type": "object",
