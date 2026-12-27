@@ -3,9 +3,11 @@ import os
 import glob
 import pytest
 import jsonschema
+import yaml
 from jsonschema.validators import validator_for
 
 SCHEMA_DIR = "fabric"
+EXAMPLE_DIR = os.path.join("tests", "examples", "fabric")
 
 # ---------------------------------------------------------------------------
 # Document classification: every fabric/**.json is exactly ONE of three kinds
@@ -293,4 +295,24 @@ def test_document_is_recognized(json_file):
         f"instance ($schema does not start with the definition-structure meta-schema "
         f"URL '{DEFINITION_STRUCTURE_PREFIX}'). Got $schema={schema_uri!r}. "
         f"If this is a new instance type, extend the classifier."
+    )
+
+
+@pytest.mark.parametrize("example_file", sorted(
+    path
+    for extension in ("json", "yml", "yaml")
+    for path in glob.glob(os.path.join(EXAMPLE_DIR, "**", "examples", f"*.{extension}"), recursive=True)
+))
+def test_examples_validate_against_schemas(example_file):
+    relative_path = os.path.relpath(example_file, os.path.join("tests", "examples"))
+    schema_path = os.path.join(os.path.dirname(os.path.dirname(relative_path)), "schema.json")
+    with open(schema_path, "r", encoding="utf-8") as f:
+        schema = json.load(f)
+    with open(example_file, "r", encoding="utf-8") as f:
+        instance = json.load(f) if example_file.endswith(".json") else yaml.safe_load(f)
+    validator = _make_meta_schema_validator(schema)
+    errors = list(validator.iter_errors(instance))
+    assert not errors, f"Example {example_file} failed {schema_path}: " + "; ".join(
+        f"{'/'.join(str(part) for part in error.path) or '<root>'}: {error.message}"
+        for error in errors
     )

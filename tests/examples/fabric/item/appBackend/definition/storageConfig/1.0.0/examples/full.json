@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "folders": [
+    {
+      "name": "attachment",
+      "displayName": "Attachment",
+      "onConflict": "error",
+      "rules": [
+        {
+          "pathPattern": "**",
+          "role": "authenticated",
+          "actions": [
+            "*"
+          ],
+          "check": {
+            "op": "eq",
+            "lhs": {
+              "claim": "sub"
+            },
+            "rhs": {
+              "field": "owner_id"
+            }
+          }
+        }
+      ],
+      "maxSize": 10485760
+    }
+  ]
+}

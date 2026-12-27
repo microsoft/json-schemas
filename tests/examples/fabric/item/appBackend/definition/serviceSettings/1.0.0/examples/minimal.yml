@@ -1,0 +1,10 @@
+services:
+  auth:
+    enabled: true
+    fabric:
+      enabled: true
+  data:
+    enabled: false
+    dialect: mssql
+  storage:
+    enabled: false

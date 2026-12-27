@@ -1,0 +1,24 @@
+{
+  "runtime": "TYPESCRIPT",
+  "functionsMetadata": [
+    {
+      "name": "hello",
+      "scriptFile": "dist/hello.js",
+      "bindings": [
+        {
+          "name": "req",
+          "type": "httpTrigger",
+          "direction": "in",
+          "authLevel": "anonymous",
+          "methods": ["post"],
+          "route": "hello"
+        },
+        {
+          "name": "$return",
+          "type": "http",
+          "direction": "out"
+        }
+      ]
+    }
+  ]
+}

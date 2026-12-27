@@ -1,0 +1,38 @@
+services:
+  auth:
+    enabled: true
+    expiryInMinutes: 60
+    fabric:
+      enabled: true
+      externalEntraExchange: false
+    customClaims:
+      department: 123
+      flag: true
+      value: null
+    scopes:
+      - 123
+    email:
+      enabled: false
+      provider: smtp
+      senderName: 123
+      smtp:
+        host: localhost
+        port: 1025
+        senderEmail: noreply@example.invalid
+        username: ''
+        password: ''
+      azureCommunicationServices:
+        connectionString: ''
+        endpoint: https://example.invalid
+        senderAddress: noreply@example.invalid
+  data:
+    enabled: false
+    dialect: mssql
+  storage:
+    enabled: false
+  staticHosting:
+    enabled: false
+    indexDocument: 123
+secrets:
+  - name: 123
+    description: 123

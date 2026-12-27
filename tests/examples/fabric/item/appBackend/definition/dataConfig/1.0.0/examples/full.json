@@ -1,0 +1,68 @@
+{
+  "$schema": "https://github.com/Azure/data-api-builder/releases/latest/download/dab.draft.schema.json",
+  "entities": {
+    "Todo": {
+      "source": "Todos",
+      "permissions": [
+        {
+          "role": "authenticated",
+          "actions": [
+            {
+              "action": "*",
+              "policy": {
+                "database": "@claims.sub eq @item.user_id"
+              }
+            }
+          ]
+        }
+      ],
+      "x-schema": {
+        "fields": {
+          "id": {
+            "dbType": "UNIQUEIDENTIFIER",
+            "nullable": false,
+            "defaultValue": null
+          },
+          "title": {
+            "dbType": "NVARCHAR(100)",
+            "nullable": false,
+            "defaultValue": null
+          },
+          "isCompleted": {
+            "dbType": "BIT",
+            "nullable": false,
+            "defaultValue": null
+          },
+          "createdAt": {
+            "dbType": "DATETIME2",
+            "nullable": false,
+            "defaultValue": null
+          },
+          "user_id": {
+            "dbType": "NVARCHAR(MAX)",
+            "nullable": false,
+            "defaultValue": null
+          }
+        },
+        "constraints": {
+          "primaryKey": {
+            "name": "PK_Todos",
+            "columns": [
+              "id"
+            ]
+          },
+          "foreignKeys": [],
+          "checkConstraints": [
+            {
+              "name": "CK_Todos_title_minlen",
+              "expression": "LEN([title]) \u003E= 1"
+            }
+          ],
+          "uniqueConstraints": []
+        }
+      },
+      "relationships": null,
+      "mappings": null
+    }
+  }
+}

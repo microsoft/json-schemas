@@ -1,0 +1,31 @@
+{
+  "$id": "https://developer.microsoft.com/json-schemas/fabric/item/appBackend/definition/connectorConfig/1.0.0/schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AppBackend GraphQL connector entity configuration",
+  "description": "GraphQL connector entities and permissions. Connector-specific options are validated by the GraphQL workload.",
+  "type": "object",
+  "required": ["entities"],
+  "properties": {
+    "$schema": { "type": ["string", "null"], "description": "Optional DAB schema identifier." },
+    "entities": {
+      "type": "object",
+      "description": "DAB configuration keyed by entity name.",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": ["string", "object"],
+            "description": "Source name or connector-specific source object."
+          },
+          "permissions": {
+            "type": ["array", "null"],
+            "items": { "$ref": "https://developer.microsoft.com/json-schemas/fabric/item/appBackend/definition/dataConfig/1.0.0/schema.json#/definitions/permission" },
+            "description": "Shared DAB role/action permissions."
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

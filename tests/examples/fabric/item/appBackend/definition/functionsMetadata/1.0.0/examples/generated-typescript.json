@@ -1,0 +1,50 @@
+{
+  "runtime": "TypeScript",
+  "functionsMetadata": [
+    {
+      "name": "helloWorld",
+      "scriptFile": "src\\function_app.ts",
+      "bindings": [
+        {
+          "name": "req",
+          "type": "httpTrigger",
+          "direction": "in",
+          "authLevel": "anonymous",
+          "methods": [
+            "post"
+          ],
+          "route": "helloWorld"
+        },
+        {
+          "name": "$return",
+          "type": "http",
+          "direction": "out"
+        }
+      ],
+      "fabricProperties": {
+        "fabricMetadataSchemaVersion": "1.0",
+        "fabricFunctionReturnType": "string",
+        "fabricFunctionParameters": [
+          {
+            "name": "firstName",
+            "dataType": "string",
+            "hasDefaultValue": false
+          },
+          {
+            "name": "lastName",
+            "dataType": "string",
+            "hasDefaultValue": false
+          }
+        ]
+      },
+      "functionCode": "udf.func('helloWorld', (firstName: string, lastName: string): string => {\r\n  console.log(`helloWorld invoked for ${firstName} ${lastName}`);\r\n  return `Hello ${firstName} ${lastName}!`;\r\n}, [])",
+      "capabilities": []
+    }
+  ],
+  "packageVersions": {
+    "@microsoft/fabric-user-data-functions": "2.0.1"
+  },
+  "workerCapabilities": [
+    "secrets-endpoint"
+  ]
+}

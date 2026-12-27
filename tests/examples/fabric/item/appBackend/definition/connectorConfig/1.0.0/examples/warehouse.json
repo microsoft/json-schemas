@@ -1,0 +1,58 @@
+{
+  "$schema": "https://github.com/Azure/data-api-builder/releases/download/v1.5.56/dab.draft.schema.json",
+  "entities": {
+    "Geography": {
+      "source": "dbo.Geography",
+      "permissions": [
+        {
+          "role": "authenticated",
+          "actions": [
+            "read"
+          ]
+        }
+      ],
+      "x-schema": {
+        "fields": {
+          "GeographyID": {
+            "dbType": "INT",
+            "nullable": false
+          },
+          "ZipCodeBKey": {
+            "dbType": "VARCHAR(10)",
+            "nullable": false
+          },
+          "County": {
+            "dbType": "VARCHAR(50)",
+            "nullable": true
+          },
+          "City": {
+            "dbType": "VARCHAR(50)",
+            "nullable": true
+          },
+          "State": {
+            "dbType": "VARCHAR(50)",
+            "nullable": true
+          },
+          "Country": {
+            "dbType": "VARCHAR(50)",
+            "nullable": true
+          },
+          "ZipCode": {
+            "dbType": "VARCHAR(50)",
+            "nullable": true
+          }
+        },
+        "constraints": {}
+      },
+      "mappings": {
+        "GeographyID": "geographyId",
+        "ZipCodeBKey": "zipCodeBKey",
+        "County": "county",
+        "City": "city",
+        "State": "state",
+        "Country": "country",
+        "ZipCode": "zipCode"
+      }
+    }
+  }
+}

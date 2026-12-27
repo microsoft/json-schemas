@@ -5,12 +5,12 @@ This directory contains automated tests to validate the JSON schemas in this rep
 ## Prerequisites
 
 - Python 3.7 or higher
-- pytest
+- pytest, jsonschema and PyYAML
 
 Install pytest if you haven't already:
 
 ```powershell
-pip install pytest
+pip install pytest jsonschema PyYAML
 ```
 
 ## Running Tests
@@ -45,6 +45,17 @@ When adding new schema validation tests:
 ### Current Test Scope
 
 The tests currently validate schemas in the `fabric` directory. To change the scope, modify the `SCHEMA_DIR` constant in `validate-fabric-schemas_test.py`.
+
+JSON and YAML examples live under `tests/examples/fabric`, mirroring the published
+schema directory with an `examples` subfolder beside each `schema.json` location.
+For example, `tests/examples/fabric/item/appBackend/definition/functionsMetadata/1.0.0/examples/http-function.json`
+validates against `fabric/item/appBackend/definition/functionsMetadata/1.0.0/schema.json`.
+Examples are kept outside `fabric` so they are not classified as schema documents.
+Schema references resolve from local files; no published endpoint is required.
+
+The AppBackend schemas and examples mirror the ArtifactRegistry AppBackend ALM
+registration. A successful example check validates the document shape, not
+cross-part requirements or runtime deployment semantics.
 
 ## CI/CD Integration
 

@@ -1,0 +1,60 @@
+{
+  "$id": "https://developer.microsoft.com/json-schemas/fabric/item/appBackend/definition/storageConfig/1.0.0/schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AppBackend storage folder configuration",
+  "description": "Storage folders, access rules and metadata fields; excludes uploaded objects.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "folders"],
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1, "description": "Storage manifest version." },
+    "folders": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Nonempty list of applied folder definitions.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "displayName", "rules"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1, "description": "Normalized folder name." },
+          "displayName": { "type": "string", "description": "Original folder display name." },
+          "partition": { "type": "string", "enum": ["owner", "none"], "description": "Partition mode; defaults to owner." },
+          "onConflict": { "type": "string", "enum": ["error", "overwrite"], "description": "Default object conflict behavior." },
+          "maxSize": { "type": ["integer", "null"], "minimum": 0, "description": "Per-object byte limit." },
+          "allowedContentTypes": { "type": ["array", "null"], "items": { "type": "string" }, "description": "MIME patterns; null or empty allows any type." },
+          "rules": {
+            "type": "array",
+            "description": "Authorization rules.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["role", "actions"],
+              "properties": {
+                "pathPattern": { "type": "string", "const": "**", "description": "Version 1 applies rules to all paths in the folder." },
+                "role": { "type": "string", "minLength": 1, "description": "Role granted the listed actions." },
+                "actions": { "type": "array", "items": { "type": "string", "enum": ["create", "read", "update", "delete", "execute", "*"] }, "description": "Granted storage actions." },
+                "check": { "description": "Storage authorization predicate AST; preserve verbatim." }
+              }
+            }
+          },
+          "fields": {
+            "type": ["array", "null"],
+            "description": "Application-defined object metadata fields.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["name", "type"],
+              "properties": {
+                "name": { "type": "string", "minLength": 1, "description": "Field name." },
+                "type": { "type": "string", "description": "Field type validated by the storage service." },
+                "nullable": { "type": "boolean", "description": "Whether the field allows null." },
+                "storage": { "type": "string", "description": "Storage destination, normally user_metadata." }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

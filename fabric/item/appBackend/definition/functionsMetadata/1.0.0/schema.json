@@ -1,0 +1,66 @@
+{
+  "$id": "https://developer.microsoft.com/json-schemas/fabric/item/appBackend/definition/functionsMetadata/1.0.0/schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AppBackend function deployment metadata",
+  "description": "Function deployment metadata; requires functions/functions-app.zip. Not the UserDataFunction item format.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["runtime", "functionsMetadata"],
+  "properties": {
+    "runtime": { "type": "string", "pattern": "^([Dd][Oo][Tt][Nn][Ee][Tt]|[Pp][Yy][Tt][Hh][Oo][Nn]|[Tt][Yy][Pp][Ee][Ss][Cc][Rr][Ii][Pp][Tt])$", "description": "DOTNET, PYTHON or TYPESCRIPT, case-insensitive." },
+    "packageVersions": {
+      "type": ["object", "null"],
+      "description": "Installed package versions keyed by package name.",
+      "additionalProperties": { "type": "string" }
+    },
+    "workerCapabilities": {
+      "type": ["array", "null"],
+      "description": "Worker capabilities, distinct from per-function capabilities.",
+      "items": { "type": "string" }
+    },
+    "functionsMetadata": {
+      "type": "array",
+      "description": "Deployment metadata for the functions in the companion ZIP.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "scriptFile", "bindings"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1, "description": "Function name." },
+          "scriptFile": { "type": "string", "minLength": 1, "description": "Path to function code within the deployment." },
+          "bindings": {
+            "type": "array",
+            "description": "Runtime bindings; preserve type-specific properties.",
+            "items": {
+              "type": "object",
+              "required": ["name", "type", "direction"],
+              "properties": {
+                "name": { "type": "string", "minLength": 1, "description": "Binding name." },
+                "type": { "type": "string", "minLength": 1, "description": "Binding kind, for example httpTrigger or http." },
+                "direction": { "type": "string", "minLength": 1, "description": "Binding direction, interpreted by the functions runtime." }
+              },
+              "additionalProperties": true
+            }
+          },
+          "fabricProperties": {
+            "type": ["object", "null"],
+            "description": "Function signature and Fabric metadata version.",
+            "additionalProperties": false,
+            "properties": {
+              "fabricFunctionParameters": { "type": ["array", "null"], "items": { "type": "object" }, "description": "Runtime-specific parameter declarations." },
+              "fabricFunctionReturnType": { "type": "string", "description": "Return type interpreted by the runtime." },
+              "fabricMetadataSchemaVersion": { "type": ["string", "null"], "description": "Version of generated Fabric function metadata." }
+            }
+          },
+          "maxBatchSize": { "type": ["integer", "null"], "description": "Batch size; bounds are validated by FuncSet." },
+          "functionCode": { "type": ["string", "null"], "description": "Optional source text of the decorated function." },
+          "capabilities": {
+            "type": ["array", "null"],
+            "description": "Per-function capabilities; may be empty.",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}
