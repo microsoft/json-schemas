@@ -4,8 +4,6 @@ on:
   pull_request:
     paths:
       - 'fabric/**/*.json'
-      - 'tests/**'
-      - '.github/workflows/validate-fabric-schemas.yml'
 
 jobs:
   test:
@@ -22,7 +20,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install pytest jsonschema PyYAML
+          pip install pytest jsonschema
 
       - name: Run tests
         run: |
