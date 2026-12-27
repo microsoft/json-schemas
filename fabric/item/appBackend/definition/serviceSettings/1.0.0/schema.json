@@ -63,7 +63,7 @@
       "additionalProperties": false,
       "required": ["enabled", "fabric"],
       "properties": {
-        "enabled": { "type": "boolean", "const": true, "description": "Authentication must be enabled." },
+        "enabled": { "type": "boolean", "description": "Whether the authentication service is enabled." },
         "expiryInMinutes": { "allOf": [{ "$ref": "#/definitions/int32" }], "description": "Access-token minutes; clamped to 15-43200." },
         "customClaims": { "type": ["object", "null"], "additionalProperties": { "$ref": "#/definitions/yamlString" }, "description": "Static custom claims." },
         "scopes": { "type": ["array", "null"], "items": { "$ref": "#/definitions/yamlString" }, "description": "OAuth scopes." },
@@ -97,7 +97,7 @@
           "additionalProperties": false,
           "required": ["enabled"],
           "properties": {
-            "enabled": { "type": "boolean", "const": true, "description": "Fabric authentication must be enabled." },
+            "enabled": { "type": "boolean", "description": "Whether Fabric authentication is enabled." },
             "externalEntraExchange": { "type": "boolean", "description": "Allow delegated Entra token exchange outside Fabric." }
           }
         },
